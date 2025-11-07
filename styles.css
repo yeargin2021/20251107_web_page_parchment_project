@@ -1,0 +1,175 @@
+/* Declaration of Independence Themed Stylesheet */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #2c1810;
+    
+    /* Parchment background */
+    background: linear-gradient(135deg, 
+        #f4f1e8 0%, 
+        #f0ead2 25%, 
+        #e9dcc9 50%, 
+        #e6d7c3 75%, 
+        #ddd2bf 100%);
+    
+    /* Subtle parchment texture */
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(139, 125, 96, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(139, 125, 96, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(139, 125, 96, 0.05) 0%, transparent 50%);
+    
+    min-height: 100vh;
+    
+    /* Paper-like shadow and border effect */
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.02) 2%, transparent 4%),
+        linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.02) 2%, transparent 4%);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.page-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    min-height: 100vh;
+    
+    /* Subtle inner shadow for depth */
+    box-shadow: 
+        inset 0 0 50px rgba(139, 125, 96, 0.1),
+        0 0 100px rgba(139, 125, 96, 0.1);
+    
+    position: relative;
+}
+
+/* Decorative border */
+.page-container::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: 20px;
+    right: 20px;
+    bottom: 30px;
+    border: 2px solid rgba(139, 125, 96, 0.3);
+    border-radius: 2px;
+    pointer-events: none;
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Typography styles inspired by Declaration of Independence */
+h1, h2, h3 {
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 600;
+    color: #1a0f08;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 2px rgba(139, 125, 96, 0.3);
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+h3 {
+    font-size: 1.5em;
+    margin-bottom: 25px;
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    text-align: justify;
+    text-indent: 2em;
+    color: #2c1810;
+}
+
+/* Special styling for centered text */
+.centered {
+    text-align: center;
+    text-indent: 0;
+    font-style: italic;
+    font-size: 1.4em;
+    margin: 40px 0;
+    color: #1a0f08;
+}
+
+/* Decorative elements */
+.ornament {
+    text-align: center;
+    font-size: 2em;
+    color: rgba(139, 125, 96, 0.6);
+    margin: 30px 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .page-container {
+        padding: 40px 20px;
+    }
+    
+    .content {
+        padding: 20px 10px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.7em;
+    }
+    
+    p {
+        font-size: 1.1em;
+        text-indent: 1.5em;
+    }
+}
+
+/* Print styles to maintain the parchment look */
+@media print {
+    body {
+        background: #f4f1e8;
+        color: #000;
+    }
+    
+    .page-container {
+        box-shadow: none;
+        max-width: none;
+        margin: 0;
+        padding: 1in;
+    }
+}
